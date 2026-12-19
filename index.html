@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="lunar">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>哥伦比娅 · 空月归乡 — 角色典藏站</title>
+  <title>星海典藏馆 · 哥伦比娅 / 桑多涅 / 流萤 / 蕾米埃尔</title>
   <meta
     name="description"
-    content="原神角色「哥伦比娅·希珀塞莱尼娅」（空月归乡 / 前愚人众执行官第三席「少女」/ 三月女神）互动主题档案网站。"
+    content="米哈游多作角色互动典藏展示站：原神「哥伦比娅」「桑多涅」、崩坏：星穹铁道「流萤」、绝区零「蕾米埃尔」。全部采用官方立绘与定制适配主题配色。"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,41 +17,27 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Background Ambient Canvas: Moon motes, drifting dove feathers & Hydro Gravity Ripples -->
+  <!-- Full-viewport adaptive particle canvas -->
   <canvas id="moon-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle atmospheric vignette & lace texture overlay -->
+  <!-- Subtle atmospheric vignette & ambient glow orbs -->
   <div class="ambient-veil" aria-hidden="true"></div>
   <div class="ambient-orb ambient-orb--top" aria-hidden="true"></div>
   <div class="ambient-orb ambient-orb--bottom" aria-hidden="true"></div>
 
-  <!-- Top Navigation Bar -->
+  <!-- Top Navigation Header -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a href="#hero" class="brand" aria-label="返回顶部 哥伦比娅 空月归乡">
-        <span class="brand-crest" aria-hidden="true">
-          <svg viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="3 3" />
-            <path d="M24.8 9.2A12 12 0 1 0 28.4 30.2 9.4 9.4 0 1 1 24.8 9.2Z" fill="currentColor" fill-opacity="0.9" />
-            <path d="M12.5 14.5C15.8 15.8 17.8 17.8 19.6 20C17.1 20.6 14.8 19.8 12.2 18.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-            <path d="M11 23.2C14.2 22.8 17 21.8 19.4 20.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.8" />
-            <circle cx="25.5" cy="14" r="1.4" fill="currentColor" />
-          </svg>
-        </span>
+      <a href="#hero" class="brand" id="brand-link" aria-label="返回顶部">
+        <span class="brand-crest" id="brand-crest" aria-hidden="true"></span>
         <span class="brand-text">
-          <span class="brand-title">哥伦比娅</span>
-          <span class="brand-sub">COLUMBINA</span>
+          <span class="brand-title" id="brand-title">哥伦比娅</span>
+          <span class="brand-sub" id="brand-sub">COLUMBINA</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="主导航">
-        <a href="#dossier" class="nav-link" data-section="dossier">档案</a>
-        <a href="#lore" class="nav-link" data-section="lore">月史</a>
-        <a href="#combat" class="nav-link" data-section="combat">权能</a>
-        <a href="#constellation" class="nav-link" data-section="constellation">命座</a>
-        <a href="#arsenal" class="nav-link" data-section="arsenal">圣装</a>
-        <a href="#quotes" class="nav-link" data-section="quotes">低语</a>
-      </nav>
+      <!-- 4-Character Quick Switcher (Desktop) -->
+      <nav class="char-nav" id="char-nav" aria-label="切换角色"></nav>
 
       <div class="header-actions">
         <button
@@ -59,8 +45,8 @@
           class="icon-btn"
           type="button"
           aria-pressed="false"
-          aria-label="开启或关闭月光摇篮曲音效"
-          title="月光摇篮曲（Web Audio 合成）"
+          aria-label="开启或关闭角色氛围音乐"
+          title="Web Audio 实时合成角色主题旋律"
         >
           <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M11 5 6 9H2v6h4l5 4V5Z" />
@@ -79,8 +65,8 @@
           id="theme-toggle"
           class="theme-pill"
           type="button"
-          aria-label="切换主题：空月圣域 / 冬夜旧影"
-          title="切换双主题氛围"
+          aria-label="切换当前角色双主题氛围"
+          title="切换当前角色主题氛围"
         >
           <span class="theme-dot" aria-hidden="true"></span>
           <span id="theme-label">空月圣域</span>
@@ -101,27 +87,32 @@
     </div>
 
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
-      <a href="#dossier" class="mobile-nav-link">档案 · Dossier</a>
-      <a href="#lore" class="mobile-nav-link">月史 · Lore</a>
-      <a href="#combat" class="mobile-nav-link">权能 · Talents</a>
-      <a href="#constellation" class="mobile-nav-link">命座 · Constellation</a>
-      <a href="#arsenal" class="mobile-nav-link">圣装 · Build</a>
-      <a href="#quotes" class="mobile-nav-link">低语 · Archive</a>
+      <div class="mobile-nav-group-label">切换角色</div>
+      <div class="mobile-char-grid" id="mobile-char-grid"></div>
+      <div class="mobile-nav-group-label">章节导航</div>
+      <div class="mobile-section-links">
+        <a href="#dossier" class="mobile-nav-link">档案</a>
+        <a href="#lore" class="mobile-nav-link">编年</a>
+        <a href="#combat" class="mobile-nav-link">权能</a>
+        <a href="#constellation" class="mobile-nav-link">命座</a>
+        <a href="#arsenal" class="mobile-nav-link">圣装</a>
+        <a href="#quotes" class="mobile-nav-link">低语</a>
+      </div>
     </div>
   </header>
 
-  <!-- Right-edge Moon-Phase Scroll Progress Rail (Desktop) -->
-  <aside class="moon-rail" aria-label="页面章节月相进度">
+  <!-- Right-edge Section Scroll Progress Rail (Desktop) -->
+  <aside class="moon-rail" aria-label="页面章节进度">
     <div class="moon-rail-line" aria-hidden="true">
       <div class="moon-rail-fill" id="moon-rail-fill"></div>
     </div>
-    <button class="rail-dot is-active" data-target="hero" aria-label="序幕：空月归乡" title="序幕"><span></span></button>
+    <button class="rail-dot is-active" data-target="hero" aria-label="序幕" title="序幕"><span></span></button>
     <button class="rail-dot" data-target="dossier" aria-label="人物档案" title="档案"><span></span></button>
-    <button class="rail-dot" data-target="lore" aria-label="三月编年史" title="月史"><span></span></button>
-    <button class="rail-dot" data-target="combat" aria-label="战斗权能与月曜反应" title="权能"><span></span></button>
-    <button class="rail-dot" data-target="constellation" aria-label="御月鸽座命之座" title="命座"><span></span></button>
-    <button class="rail-dot" data-target="arsenal" aria-label="专属武器与培养指南" title="圣装"><span></span></button>
-    <button class="rail-dot" data-target="quotes" aria-label="语音低语与涟漪" title="低语"><span></span></button>
+    <button class="rail-dot" data-target="lore" aria-label="编年史" title="编年"><span></span></button>
+    <button class="rail-dot" data-target="combat" aria-label="战斗权能" title="权能"><span></span></button>
+    <button class="rail-dot" data-target="constellation" aria-label="命座星魂影画" title="命座"><span></span></button>
+    <button class="rail-dot" data-target="arsenal" aria-label="圣装指南" title="圣装"><span></span></button>
+    <button class="rail-dot" data-target="quotes" aria-label="语音低语" title="低语"><span></span></button>
   </aside>
 
   <main>
@@ -142,12 +133,14 @@
         </svg>
       </div>
 
-      <div class="hero-backdrop-art" id="hero-visual" aria-hidden="false">
+      <!-- Adaptive Official Splash Art Stage -->
+      <div class="hero-backdrop-art" id="hero-visual">
         <div class="portrait-halo" aria-hidden="true"></div>
-        <div class="portrait-frame" id="hero-parallax">
+        <div class="portrait-frame art--wide" id="hero-parallax">
           <img
+            id="hero-portrait"
             src="assets/columbina-official.webp"
-            alt="原神 哥伦比娅 官方角色立绘"
+            alt="原神 哥伦比娅 官方祈愿立绘"
             class="hero-portrait"
             loading="eager"
             decoding="async"
@@ -155,45 +148,35 @@
         </div>
         <div class="hero-art-scrim" aria-hidden="true"></div>
         <div class="floating-caption floating-caption--left" aria-hidden="true">
-          <span class="cap-label">NO. III</span>
-          <span class="cap-value">THE DAMSELETTE</span>
+          <span class="cap-label" id="cap-left-label">NO. III</span>
+          <span class="cap-value" id="cap-left-value">THE DAMSELETTE</span>
         </div>
         <div class="floating-caption floating-caption--right" aria-hidden="true">
-          <span class="cap-label">WELKIN</span>
-          <span class="cap-value">霜月 · 御月鸽座</span>
+          <span class="cap-label" id="cap-right-label">WELKIN</span>
+          <span class="cap-value" id="cap-right-value">霜月 · 御月鸽座</span>
         </div>
       </div>
 
       <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="hero-eyebrow reveal">
+        <div class="hero-copy" id="hero-copy">
+          <div class="hero-eyebrow">
             <span class="eyebrow-diamond" aria-hidden="true"></span>
-            <span>空月归乡 · 挪德卡莱 · 前执行官第三席「少女」</span>
+            <span id="hero-eyebrow"></span>
           </div>
 
-          <h1 class="hero-title reveal">
-            <span class="hero-title-cn">哥伦比娅</span>
-            <span class="hero-title-en">COLUMBINA HYPOSELENIA</span>
+          <h1 class="hero-title">
+            <span class="hero-title-cn" id="hero-title-cn">哥伦比娅</span>
+            <span class="hero-title-en" id="hero-title-en">COLUMBINA HYPOSELENIA</span>
           </h1>
 
-          <div class="hero-badges reveal" aria-label="角色属性徽章">
-            <span class="badge badge--rarity">★★★★★</span>
-            <span class="badge badge--hydro">
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 1.5C8 1.5 3 7.1 3 10.4A5 5 0 0 0 13 10.4C13 7.1 8 1.5 8 1.5Z" />
-              </svg>
-              水元素 · Hydro
-            </span>
-            <span class="badge">法器 · Catalyst</span>
-            <span class="badge">御月鸽座</span>
-          </div>
+          <div class="hero-badges" id="hero-badges" aria-label="角色属性徽章"></div>
 
-          <p class="hero-tagline reveal">“月下白鸽，何以为家？”</p>
-          <p class="hero-desc reveal" id="hero-intro"></p>
+          <p class="hero-tagline" id="hero-tagline"></p>
+          <p class="hero-desc" id="hero-intro"></p>
 
-          <div class="hero-actions reveal">
+          <div class="hero-actions">
             <a href="#dossier" class="btn btn-primary">
-              <span>步入月光圣域</span>
+              <span id="hero-primary-cta">步入月光圣域</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <path d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -204,25 +187,17 @@
                 <circle cx="10" cy="10" r="6" stroke-opacity="0.7" />
                 <circle cx="10" cy="10" r="8.8" stroke-opacity="0.35" stroke-dasharray="2 2" />
               </svg>
-              <span>唤起引力涟漪</span>
+              <span id="hero-ripple-cta">唤起引力涟漪</span>
             </button>
           </div>
 
-          <div class="hero-meta-strip reveal">
-            <div>
-              <span class="meta-k">古老尊称</span>
-              <span class="meta-v">库塔尔 · 三月女神</span>
-            </div>
-            <div>
-              <span class="meta-k">诞辰</span>
-              <span class="meta-v">1月14日</span>
-            </div>
-            <div>
-              <span class="meta-k">专属武器</span>
-              <span class="meta-v">帷间夜曲</span>
-            </div>
-          </div>
+          <div class="hero-meta-strip" id="hero-meta-strip"></div>
         </div>
+      </div>
+
+      <!-- 4-Character Roster Selector Strip -->
+      <div class="roster-wrap">
+        <div class="roster-strip" id="roster-strip" role="tablist" aria-label="选择典藏角色"></div>
       </div>
 
       <a href="#dossier" class="scroll-cue" aria-label="向下浏览档案">
@@ -236,10 +211,8 @@
       <div class="container">
         <header class="section-head reveal">
           <div class="section-kicker">I · DOSSIER</div>
-          <h2 class="section-title">圣域档案</h2>
-          <p class="section-subtitle">
-            从白纱覆面的愚人众第三席，到重临挪德卡莱的空月归乡之神。
-          </p>
+          <h2 class="section-title">角色档案</h2>
+          <p class="section-subtitle" id="dossier-subtitle"></p>
         </header>
 
         <div class="dossier-grid">
@@ -258,7 +231,6 @@
           </div>
 
           <div class="dossier-side">
-            <!-- 4-Language CV Panel -->
             <div class="glass-card cv-card reveal">
               <div class="card-heading">
                 <span class="card-heading-en">VOICE CAST · 4 LANGUAGES</span>
@@ -268,7 +240,6 @@
               <div class="cv-panel" id="cv-panel" role="tabpanel"></div>
             </div>
 
-            <!-- Peer Quotes Carousel -->
             <div class="glass-card peer-card reveal">
               <div class="card-heading card-heading--split">
                 <div>
@@ -292,84 +263,75 @@
       </div>
     </section>
 
-    <!-- SECTION 2: THREE-PHASE MOON LORE CHRONICLE -->
+    <!-- SECTION 2: THREE-CHAPTER LORE CHRONICLE -->
     <section class="section section--lore" id="lore">
       <div class="lore-backdrop" aria-hidden="true">
-        <img src="assets/nod-krai-cathedral.jpg" alt="" loading="lazy" decoding="async" />
+        <img id="lore-backdrop-img" src="assets/nod-krai-cathedral.jpg" alt="" loading="lazy" decoding="async" />
         <div class="lore-backdrop-scrim"></div>
       </div>
 
       <div class="container">
         <header class="section-head reveal">
-          <div class="section-kicker">II · CHRONICLE</div>
-          <h2 class="section-title">三月编年史</h2>
-          <p class="section-subtitle">
-            在葬火的灰烬与挪德卡莱的霜雾之间，一轮银月历经三次盈亏，终于照见自己的归乡之路。
-          </p>
+          <div class="section-kicker" id="lore-kicker">II · CHRONICLE</div>
+          <h2 class="section-title" id="lore-title">三月编年史</h2>
+          <p class="section-subtitle" id="lore-subtitle"></p>
         </header>
 
-        <div class="moon-switcher reveal" role="tablist" aria-label="选择月相篇章" id="lore-tabs"></div>
-
+        <div class="moon-switcher reveal" role="tablist" aria-label="选择故事篇章" id="lore-tabs"></div>
         <article class="glass-card lore-panel reveal" id="lore-panel" role="tabpanel" aria-live="polite"></article>
       </div>
     </section>
 
-    <!-- SECTION 3: COMBAT TALENTS & LUNAR REACTION SIMULATOR -->
+    <!-- SECTION 3: COMBAT TALENTS & MECHANIC LAB -->
     <section class="section" id="combat">
       <div class="container">
         <header class="section-head reveal">
-          <div class="section-kicker">III · AUTHORITIES</div>
-          <h2 class="section-title">潮汐权能与月曜反应</h2>
-          <p class="section-subtitle">
-            作为「月曜反应」体系的构筑者与随身后台核心，哥伦比娅以「引力涟漪」与「月之领域」重塑元素共鸣法则。
-          </p>
+          <div class="section-kicker" id="combat-kicker">III · AUTHORITIES</div>
+          <h2 class="section-title" id="combat-title">战斗权能</h2>
+          <p class="section-subtitle" id="combat-subtitle"></p>
         </header>
 
         <div class="combat-layout">
-          <!-- Talents Column -->
           <div class="glass-card talent-card reveal">
             <div class="card-corner card-corner--tl" aria-hidden="true"></div>
             <div class="card-heading">
-              <span class="card-heading-en">COMBAT TALENTS</span>
+              <span class="card-heading-en">COMBAT KIT</span>
               <h3>技能档案</h3>
             </div>
             <div class="talent-tabs" role="tablist" aria-label="选择技能天赋" id="talent-tabs"></div>
             <div class="talent-detail" id="talent-detail" role="tabpanel"></div>
           </div>
 
-          <!-- Lunar Reaction Simulator -->
           <div class="glass-card reaction-card reveal" id="reaction-card">
             <div class="reaction-aura" id="reaction-aura" aria-hidden="true"></div>
             <div class="card-heading">
-              <span class="card-heading-en">LUNAR REACTION LAB</span>
-              <h3>月曜反应共鸣模拟</h3>
+              <span class="card-heading-en" id="lab-en">MECHANIC LAB</span>
+              <h3 id="lab-title">机制模拟</h3>
             </div>
 
             <div class="reaction-orbit" aria-hidden="true">
               <div class="orbit-ring"></div>
               <div class="orbit-core">
-                <span class="orbit-core-label">水</span>
-                <span class="orbit-core-sub">月曜核心</span>
+                <span class="orbit-core-label" id="orbit-core-label">水</span>
+                <span class="orbit-core-sub" id="orbit-core-sub">核心</span>
               </div>
               <div class="orbit-partner" id="orbit-partner">雷</div>
             </div>
 
-            <div class="reaction-pills" role="tablist" aria-label="选择月曜反应" id="reaction-pills"></div>
+            <div class="reaction-pills" role="tablist" aria-label="选择模拟模式" id="reaction-pills"></div>
             <div class="reaction-detail" id="reaction-detail" role="tabpanel"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: INTERACTIVE CONSTELLATION STAR MAP -->
+    <!-- SECTION 4: INTERACTIVE CONSTELLATION / EIDOLON / MINDSCAPE MAP -->
     <section class="section section--constellation" id="constellation">
       <div class="container">
         <header class="section-head reveal">
-          <div class="section-kicker">IV · CONSTELLATION</div>
-          <h2 class="section-title">命之座 · 御月鸽座</h2>
-          <p class="section-subtitle">
-            点击星图中的六颗命星（或使用方向键 ← / →），聆听银月星轨间的低语与权能蜕变。
-          </p>
+          <div class="section-kicker" id="constellation-kicker">IV · CONSTELLATION</div>
+          <h2 class="section-title" id="constellation-title">命之座</h2>
+          <p class="section-subtitle" id="constellation-subtitle"></p>
         </header>
 
         <div class="constellation-layout">
@@ -379,7 +341,7 @@
               viewBox="0 0 460 360"
               class="constellation-svg"
               role="img"
-              aria-label="御月鸽座 互动命之座星图"
+              aria-label="互动星图"
             >
               <defs>
                 <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
@@ -388,67 +350,41 @@
                   <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
                 </radialGradient>
               </defs>
-
-              <!-- Subtle celestial rings -->
               <circle cx="230" cy="180" r="148" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 7" fill="none" />
               <circle cx="230" cy="180" r="102" stroke="currentColor" stroke-opacity="0.08" fill="none" />
-
-              <!-- Abstract white dove silhouette watermark -->
-              <path
-                d="M110 130C156 96 198 76 238 82C264 86 286 112 312 128C338 144 368 176 382 222C340 218 296 226 254 246C212 266 164 274 126 266C150 232 162 204 166 178C144 170 124 152 110 130Z"
-                fill="currentColor"
-                fill-opacity="0.035"
-                stroke="currentColor"
-                stroke-opacity="0.11"
-                stroke-width="0.9"
-              />
-
-              <!-- Constellation link lines rendered by JS -->
+              <g id="constellation-silhouette"></g>
               <g id="constellation-links"></g>
-              <!-- Decorative background dust stars -->
               <g id="constellation-dust" opacity="0.4"></g>
-              <!-- Interactive star nodes rendered by JS -->
               <g id="constellation-nodes"></g>
             </svg>
             <div class="starmap-legend">
-              <span><i class="legend-dot legend-dot--key"></i>核心质变命座 (1 / 2 / 6)</span>
-              <span><i class="legend-dot"></i>常规强化命座 (3 / 4 / 5)</span>
+              <span><i class="legend-dot legend-dot--key"></i><span id="legend-key-text">核心质变</span></span>
+              <span><i class="legend-dot"></i><span id="legend-std-text">常规强化</span></span>
             </div>
           </div>
 
           <div class="glass-card constellation-detail-card reveal">
             <div class="card-corner card-corner--tl" aria-hidden="true"></div>
             <div class="card-corner card-corner--br" aria-hidden="true"></div>
-            <div class="constellation-selector" id="constellation-pills" aria-label="选择命座层数"></div>
+            <div class="constellation-selector" id="constellation-pills" aria-label="选择星轨节点"></div>
             <div id="constellation-detail" aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: SIGNATURE WEAPON & BUILD GUIDE -->
+    <!-- SECTION 5: SIGNATURE WEAPON / LIGHT CONE / W-ENGINE & BUILD GUIDE -->
     <section class="section" id="arsenal">
       <div class="container">
         <header class="section-head reveal">
-          <div class="section-kicker">V · ARSENAL &amp; BUILD</div>
-          <h2 class="section-title">圣装与培养指南</h2>
-          <p class="section-subtitle">
-            专属法器「帷间夜曲」将月海的生机与夜色星辉凝于一身，全方位成就她的随身后台输出与月曜增幅。
-          </p>
+          <div class="section-kicker" id="arsenal-kicker">V · ARSENAL &amp; BUILD</div>
+          <h2 class="section-title" id="arsenal-title">圣装与培养指南</h2>
+          <p class="section-subtitle" id="arsenal-subtitle"></p>
         </header>
 
         <div class="arsenal-layout">
           <div class="glass-card weapon-card reveal">
-            <div class="weapon-visual">
-              <div class="weapon-glow" aria-hidden="true"></div>
-              <img
-                src="assets/nocturne-catalyst.jpg"
-                alt="哥伦比娅 专属武器 帷间夜曲 法器"
-                class="weapon-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+            <div class="weapon-visual" id="weapon-visual"></div>
             <div class="weapon-info" id="weapon-info"></div>
           </div>
 
@@ -464,27 +400,25 @@
       </div>
     </section>
 
-    <!-- SECTION 6: VOICE ARCHIVE & CLOSING SANCTUARY -->
+    <!-- SECTION 6: QUOTES ARCHIVE -->
     <section class="section section--quotes" id="quotes">
       <div class="container">
         <header class="section-head reveal">
-          <div class="section-kicker">VI · WHISPERS</div>
-          <h2 class="section-title">月下低语</h2>
-          <p class="section-subtitle">
-            空灵的气音穿过哥特圣堂的长廊，点击任意诗笺即可在夜空中荡开一圈「引力涟漪」。
-          </p>
+          <div class="section-kicker" id="quotes-kicker">VI · WHISPERS</div>
+          <h2 class="section-title" id="quotes-title">语录档案</h2>
+          <p class="section-subtitle" id="quotes-subtitle"></p>
         </header>
 
         <div class="quote-filters reveal" id="quote-filters" role="tablist" aria-label="筛选语录类别"></div>
         <div class="quote-grid" id="quote-grid"></div>
 
         <div class="sanctuary-cta reveal">
-          <p class="sanctuary-line">“月下白鸽，终于不必再寻找别人的屋檐。”</p>
+          <p class="sanctuary-line" id="sanctuary-line"></p>
           <div class="sanctuary-actions">
             <button type="button" class="btn btn-primary" id="sanctuary-ripple-btn">
-              <span>再借一束月光</span>
+              <span id="sanctuary-cta-text">再借一束月光</span>
             </button>
-            <a href="#hero" class="btn btn-ghost">返回空月之巅</a>
+            <a href="#hero" class="btn btn-ghost">返回顶部展台</a>
           </div>
         </div>
       </div>
@@ -494,17 +428,17 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="footer-title">哥伦比娅 · 空月归乡</span>
-        <span class="footer-sub">Columbina Hyposelenia · Non-official Fan Showcase</span>
+        <span class="footer-title">星海典藏馆 · HoYoverse Character Sanctuary</span>
+        <span class="footer-sub">哥伦比娅 · 桑多涅 · 流萤 · 蕾米埃尔</span>
       </div>
       <p class="footer-note">
-        本网站为《原神》角色主题同人展示页面，角色名称、背景设定、技能概念及主视觉官方祈愿立绘均归米哈游 / HoYoverse 所有。
-        页面音效由浏览器 Web Audio API 实时合成，圣堂背景与武器插画为 AI 定制创作。
+        本网站为《原神》《崩坏：星穹铁道》《绝区零》非官方同人展示页面。全部角色设定、技能概念及四位主角与光锥官方立绘均归米哈游 / HoYoverse 所有；页面音效由 Web Audio API 实时合成，部分氛围背景与辅助插画为定制创作。
       </p>
     </div>
   </footer>
 
-  <script defer src="js/data.js"></script>
+  <script defer src="js/chars-genshin.js"></script>
+  <script defer src="js/chars-hsr-zzz.js"></script>
   <script defer src="js/canvas.js"></script>
   <script defer src="js/audio.js"></script>
   <script defer src="js/app.js"></script>
